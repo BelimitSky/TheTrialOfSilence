@@ -1,6 +1,4 @@
 
-/* General website styling */
-
 * {
     margin: 0;
     padding: 0;
@@ -8,74 +6,178 @@
 }
 
 body {
-    background: #050510;
+    background: #03030b;
     color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    font-family: Georgia, serif;
+    overflow: hidden;
 }
 
-#universe {
+.scene {
+    display: none;
     min-height: 100vh;
-    background: radial-gradient(
-        circle at center,
-        #19113d,
-        #050510 75%
-    );
+    width: 100%;
+    position: relative;
+}
+
+.scene.active {
+    display: flex;
 }
 
 #welcome {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle at center,
+        #17112e,
+        #03030b 75%
+    );
+}
+
+.sun {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    background: radial-gradient(
+        circle,
+        #fff5ae,
+        #ffad35,
+        #e65b13
+    );
+    border-radius: 50%;
+    box-shadow: 0 0 60px #ff9d36;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 35px #ff9d36;
+    }
+    to {
+        box-shadow: 0 0 100px #ff9d36;
+    }
+}
+
+.dialogue {
+    position: absolute;
+    bottom: 12%;
     text-align: center;
-    gap: 25px;
-    padding: 30px;
+    width: 85%;
+    max-width: 750px;
+    z-index: 5;
 }
 
-#welcome h1 {
-    font-size: 3rem;
+#speaker {
+    color: #ffcb75;
     letter-spacing: 5px;
+    margin-bottom: 20px;
 }
 
-#welcome p {
-    font-size: 1.2rem;
-    color: #c9c3e8;
+#dialogueText {
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
+    min-height: 100px;
+    line-height: 1.5;
 }
 
 button {
-    padding: 14px 28px;
-    background: transparent;
+    margin-top: 30px;
+    padding: 13px 35px;
     color: white;
-    border: 1px solid #a58cff;
-    border-radius: 30px;
+    background: transparent;
+    border: 1px solid #e8bd78;
     cursor: pointer;
+    letter-spacing: 2px;
+    border-radius: 25px;
 }
 
 button:hover {
-    background: #a58cff;
-    color: #050510;
+    background: #e8bd78;
+    color: #080511;
+}
+
+.planet {
+    position: absolute;
+    font-size: 55px;
+    opacity: 0.8;
+    animation: float 5s ease-in-out infinite;
+}
+
+.mars {
+    top: 25%;
+    left: 12%;
+    color: #d76b53;
+}
+
+.saturn {
+    top: 22%;
+    right: 12%;
+    color: #e4c58d;
+}
+
+.jupiter {
+    bottom: 25%;
+    left: 10%;
+    color: #d6a477;
+}
+
+.neptune {
+    bottom: 25%;
+    right: 10%;
+    color: #6daaff;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
 }
 
 #courtroom {
-    min-height: 100vh;
-    padding: 60px 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
     text-align: center;
+    background: radial-gradient(
+        circle,
+        #17132c,
+        #03030b
+    );
+}
+
+#courtroom h1 {
+    letter-spacing: 5px;
+    color: #e8bd78;
 }
 
 #chessboard {
-    margin: 40px auto;
-    width: min(90vw, 500px);
+    width: min(85vw, 480px);
     aspect-ratio: 1;
+    border: 3px solid #d8bd91;
+    background: repeating-conic-gradient(
+        #d8bd91 0% 25%,
+        #302642 0% 50%
+    ) 0 0 / 25% 25%;
 }
 
-#welcome,
-#courtroom {
-    transition: opacity 1s ease;
+.mystery {
+    color: #bcb4d2;
+    font-style: italic;
 }
 
-#courtroom {
-    opacity: 0;
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#aaaaff 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    opacity: 0.35;
+    z-index: 2;
 }
