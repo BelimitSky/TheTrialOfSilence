@@ -4,43 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Belimitsky | The Cosmic Files</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div id="stars"></div>
-
     <main id="universe">
 
-        <!-- SCENE 1: SUN'S WELCOME -->
-        <section id="welcome" class="scene active">
+        <section id="welcome" class="scene">
 
-            <div class="sun"></div>
+            <div id="space">
 
-            <div class="dialogue">
-                <p id="speaker">SUN</p>
-                <h1 id="dialogueText"></h1>
+                <div class="celestial sun" id="sun">
+                    <span class="planet-name">SUN</span>
+                </div>
 
-                <button id="nextButton">Continue</button>
+                <div class="celestial mars" id="mars">
+                    <span class="planet-name">MARS</span>
+                </div>
+
+                <div class="celestial saturn" id="saturn">
+                    <span class="planet-name">SATURN</span>
+                </div>
+
+                <div class="celestial jupiter" id="jupiter">
+                    <span class="planet-name">JUPITER</span>
+                </div>
+
+                <div class="celestial neptune" id="neptune">
+                    <span class="planet-name">NEPTUNE</span>
+                </div>
+
             </div>
 
-            <div class="planet mars">♂</div>
-            <div class="planet saturn">♄</div>
-            <div class="planet jupiter">♃</div>
-            <div class="planet neptune">♆</div>
+            <div id="subtitle-box">
+                <div id="speaker">SUN</div>
+                <p id="subtitle"></p>
+            </div>
+
+            <button id="startButton">ENTER THE UNIVERSE</button>
 
         </section>
 
 
-        <!-- SCENE 2: THE COURTROOM -->
         <section id="courtroom" class="scene">
 
             <h1>THE CASE BEGINS</h1>
-
             <p>THE UNIVERSE VS. EARTH</p>
 
             <div id="chessboard"></div>
