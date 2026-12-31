@@ -70,3 +70,12 @@ button:hover {
     width: min(90vw, 500px);
     aspect-ratio: 1;
 }
+
+#welcome,
+#courtroom {
+    transition: opacity 1s ease;
+}
+
+#courtroom {
+    opacity: 0;
+}
