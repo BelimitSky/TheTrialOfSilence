@@ -5,40 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Beyond the Stars</title>
+    <title>Belimitsky | The Cosmic Files</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Main Website -->
+    <div id="stars"></div>
+
     <main id="universe">
 
-        <!-- Opening Scene -->
-        <section id="welcome">
+        <!-- SCENE 1: SUN'S WELCOME -->
+        <section id="welcome" class="scene active">
 
-            <h1>WELCOME, EARTHLING.</h1>
+            <div class="sun"></div>
 
-            <p>
-                A visitor from Earth...
-                How unexpected.
-            </p>
+            <div class="dialogue">
+                <p id="speaker">SUN</p>
+                <h1 id="dialogueText"></h1>
 
-            <button id="beginButton">
-                Enter the Universe
-            </button>
+                <button id="nextButton">Continue</button>
+            </div>
+
+            <div class="planet mars">♂</div>
+            <div class="planet saturn">♄</div>
+            <div class="planet jupiter">♃</div>
+            <div class="planet neptune">♆</div>
 
         </section>
 
-        <!-- Future Chess Courtroom -->
-        <section id="courtroom">
 
-            <h1>THE COSMIC COURT</h1>
+        <!-- SCENE 2: THE COURTROOM -->
+        <section id="courtroom" class="scene">
 
-            <div id="chessboard">
-                <!-- Chessboard will be created here -->
-            </div>
+            <h1>THE CASE BEGINS</h1>
+
+            <p>THE UNIVERSE VS. EARTH</p>
+
+            <div id="chessboard"></div>
+
+            <p class="mystery">
+                The truth is not always visible on the board.
+            </p>
 
         </section>
 
@@ -48,3 +57,5 @@
 
 </body>
 </html>
+
+
