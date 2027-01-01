@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earth vs. Humanity: The Trial of the Century</title>
+<meta name="claude:search" content="A cinematic interactive courtroom where Planet Earth stands accused of the environmental crisis. Visitors open case files, examine evidence, question witnesses, hear both sides and cast a jury vote. Space backdrop, rotating globe, optional sound.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,900&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#02040a;--sea:#08264d;--volt:#36ffa1;--silver:#c5d0dc;--gold:#ffcc5c;--red:#ff5d6c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--ink);color:var(--silver);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Bodoni Moda',Georgia,serif;color:#fff;line-height:1.08;font-weight:900}
+h1{font-size:clamp(2.2rem,7vw,5.4rem)}h2{font-size:clamp(2rem,6vw,3.8rem);color:var(--gold);margin-bottom:.5em}h3{font-size:1.4rem;margin-bottom:.4em}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+section{padding:90px 6vw;max-width:1200px;margin:auto;position:relative}
+button{font:600 1rem Archivo,sans-serif;cursor:pointer;color:#fff;background:#ffffff0d;border:1px solid #c5d0dc66;padding:12px 20px;transition:.25s}
+button:hover{border-color:var(--gold);box-shadow:0 0 24px #ffcc5c66;transform:translateY(-2px)}button:focus-visible{outline:3px solid var(--volt)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.glass{background:linear-gradient(145deg,#ffffff14,#08264d55);border:1px solid #ffffff2b;backdrop-filter:blur(12px);padding:24px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+#globe{width:min(70vw,360px);aspect-ratio:1;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 0 45px #2a8cff99)}
+.go{background:linear-gradient(90deg,#b8860b,var(--gold));color:var(--ink);padding:16px 34px;font-size:1.1rem}
+#load{position:fixed;inset:0;background:var(--ink);z-index:20;display:grid;place-items:center;transition:opacity .6s}
+.stamp{border:6px double var(--red);color:var(--red);font:900 clamp(1.8rem,8vw,3.6rem) 'Bodoni Moda',serif;padding:18px 28px;animation:slam .7s .2s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{transform:scale(3) rotate(8deg);opacity:0}to{transform:rotate(-9deg);opacity:1}}
+#snd{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#02040acc}
+.file{background:#d9cfae;color:#1b1710;padding:24px;cursor:pointer;text-align:left;border:0;border-top:14px solid #9c8a58;position:relative;min-height:230px;font-weight:400}
+.file b{display:block;font:900 1.5rem 'Bodoni Moda',serif;margin-bottom:14px}.file span{display:block;background:#1b1710;color:transparent;transition:.4s}
+.file i{position:absolute;right:12px;bottom:12px;border:3px solid #a3121f;color:#a3121f;padding:2px 8px;transform:rotate(-8deg);font-style:normal;font-weight:600}
+.file.open span{background:none;color:inherit}
+.bench{text-align:center}.seat{border-radius:50% 50% 0 0/22% 22% 0 0;text-align:center;padding-top:40px}.seat em{font-size:3.4rem;font-style:normal;display:block}
+.judge{max-width:360px;margin:0 auto 18px;border-color:var(--gold)}
+.big{font-size:clamp(2.6rem,8vw,4.2rem);color:var(--volt)}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar u{text-decoration:none;width:88px;flex:none}.bar s{text-decoration:none;height:18px;background:linear-gradient(90deg,var(--sea),var(--volt));width:0;transition:width 1.4s}.on .bar s{width:var(--w)}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:14px 0}.dots p{aspect-ratio:1;border-radius:50%;background:#36ffa1aa}.dots p:nth-child(-n+10){background:var(--red)}
+small{display:block;opacity:.75;margin-top:10px}a{color:var(--volt)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#stand{min-height:260px;border-left:5px solid var(--volt);transition:background .6s}
+#stand q{display:block;font:600 clamp(1.3rem,4vw,2rem)/1.4 'Bodoni Moda',serif;color:#fff;margin:12px 0}
+.duel{border-top:4px solid var(--red);margin-bottom:16px}.duel p.r{color:var(--volt);margin-top:12px;display:none}.duel.open p.r{display:block}.duel button{margin-top:12px}
+.tally{height:12px;background:#ffffff1a;margin:4px 0 14px}.tally div{height:100%;background:var(--gold);width:0;transition:width .9s}
+#end{text-align:center;padding-top:140px;padding-bottom:160px;background:radial-gradient(ellipse at 50% 0,#ffcc5c40,transparent 60%)}
+#gavel{font-size:5rem;display:inline-block;transform-origin:90% 90%}.hit{animation:hit .5s}@keyframes hit{40%{transform:rotate(-50deg)}70%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div id="load"><div class="stamp">CASE NO. 001</div></div>
+<canvas id="stars"></canvas><button id="snd" aria-pressed="false">Sound off</button>
+
+<section id="hero"><canvas id="globe" width="440" height="440" aria-label="Rotating Earth, drag to spin"></canvas>
+<h1>ONE PLANET. BILLIONS OF ACCUSERS. ONE UNUSUAL TRIAL.</h1>
+<p>Today, Planet Earth stands before the court. But who should really be on trial?</p>
+<button class="go" onclick="gavel();document.getElementById('case').scrollIntoView()">ENTER THE COURT</button></section>
+
+<section id="case"><h2>The case file</h2><p>Humanity has filed four charges. Tap a folder to declassify it.</p><br><div class="grid" id="files"></div></section>
+
+<section class="bench"><h2>The courtroom</h2>
+<div class="glass seat judge"><em>⚖️</em><h3>Justice of the Universe</h3><p>The Judge. 13.8 billion years on the bench. Has seen planets come and go, and accepts no excuses.</p></div>
+<div class="grid"><div class="glass seat"><em>🧑‍💼</em><h3>Humanity</h3><p>The Prosecutor. Over 8 billion voices. Brilliant, inventive and not a neutral party.</p></div>
+<div class="glass seat"><em>🌍</em><h3>Planet Earth</h3><p>The Defendant. About 4.54 billion years old. Survived asteroids and ice ages. Pleads not guilty.</p></div></div>
+<br><p>Witnesses waiting outside: 🌊 Oceans, 🌳 Forests, 🐘 Wildlife and 🌬️ Atmosphere.</p></section>
+
+<section id="ev"><h2>The evidence room</h2><div class="grid">
+<div class="glass"><h3>Exhibit A: heat</h3><p>°C above the 1850–1900 average</p>
+<div class="bar"><u>2023</u><s style="--w:53%"></s>1.46</div><div class="bar"><u>2024</u><s style="--w:57%"></s>1.55</div><div class="bar"><u>2025</u><s style="--w:52%"></s>1.43</div><div class="bar"><u>2026*</u><s style="--w:54%"></s>1.47</div><small>*January to September. WMO, November 2026.</small></div>
+<div class="glass"><h3>Exhibit B: carbon dioxide</h3><div class="big" data-n="426.8">0</div><p>parts per million in 2025, up from about 278 in 1750. That is 53% higher, and a record.</p><div class="bar"><u>1750</u><s style="--w:37%"></s></div><div class="bar"><u>2025</u><s style="--w:57%"></s></div><small>WMO</small></div>
+<div class="glass"><h3>Exhibit C: forests</h3><p>Million hectares deforested per year</p><div class="bar"><u>1990–2000</u><s style="--w:60%"></s>17.6</div><div class="bar"><u>2015–2025</u><s style="--w:37%"></s>10.9</div><p>Slower, but still far from stopped.</p><small>FAO Forest Resources Assessment 2025</small></div>
+<div class="glass"><h3>Exhibit D: life</h3><div class="dots" id="dots" role="img" aria-label="1 in 8 species threatened"></div><p>About 1 million of an estimated 8 million species are threatened with extinction.</p><small>UNEP, IPBES</small></div>
+<div class="glass"><h3>Exhibit E: plastic</h3><div class="big" data-n="11">0</div><p>million tonnes, and more, enter the sea every year.</p><small>UNEP</small></div></div></section>
+
+<section><h2>Witness testimonies</h2><div class="tabs" id="tabs"></div><div class="glass" id="stand" aria-live="polite"></div></section>
+
+<section><h2>Prosecution and defence</h2><p>Humanity accuses. Earth’s counsel answers. Call each rebuttal.</p><br><div id="duels"></div></section>
+
+<section id="jury"><h2>The jury’s decision</h2><p>You have heard the case. Who is responsible?</p><br>
+<div class="grid"><button data-v="0">GUILTY: Earth is responsible</button><button data-v="1">NOT GUILTY: Humanity is responsible</button><button data-v="2">BOTH: Shared responsibility</button></div><br>
+<div class="glass" aria-live="polite"><div id="res"></div><p id="say">No votes yet.</p><button id="reset">Clear the jury box</button><small>Counts votes cast in this browser. Pass the device round to poll a room.</small></div></section>
+
+<section id="end"><div id="gavel">🔨</div><h1>THE PLANET DOES NOT NEED A NEW HOME. IT NEEDS BETTER INHABITANTS.</h1><br>
+<p>Your sentence is community service. Pick what you will do this week.</p><br><div class="tabs" id="acts" style="justify-content:center"></div><p id="pledge"></p></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let ac,on=false;
+function tone(f,d,t='sine',v=.15){if(!on)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,ac.currentTime);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function gavel(){tone(130,.25,'square',.3);setTimeout(()=>tone(95,.4,'triangle',.4),170)}
+$('#snd').onclick=e=>{on=!on;e.target.textContent=on?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',on);gavel()};
+setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),600)},1700);
+
+[['Natural disasters','Earthquakes and eruptions are Earth’s own work. But damage also depends on where and how people build.'],['Extreme weather','Heatwaves and downpours are intensifying. Human-caused warming is a proven driver.'],['Climate instability','Earth’s climate has always shifted. Today’s warming is overwhelmingly caused by people, says the IPCC.'],['Environmental destruction','Forests cleared, seas filled with plastic. The fingerprints on this one are human.']].forEach(([t,x],i)=>{const b=document.createElement('button');b.className='file';b.innerHTML=`<b>Charge ${i+1}: ${t}</b><span>${x}</span><i>CLASSIFIED</i>`;b.onclick=()=>{b.classList.toggle('open');b.querySelector('i').textContent=b.classList.contains('open')?'DECLASSIFIED':'CLASSIFIED';tone(620,.12)};$('#files').append(b)});
+$('#dots').innerHTML='<p></p>'.repeat(80);
+
+const W=[['🌊 Oceans','#08264dcc','I have been absorbing your heat, and much of your carbon. I am warmer and more acidic, and my corals are bleaching.','The sea has been a buffer, hiding part of the damage.'],['🌳 Forests','#0b3a24cc','I stored your carbon and made your rain. You cleared me for fields, pasture and timber.','Clearing has slowed since the 1990s, so choices do change outcomes.'],['🐘 Wildlife','#3d2a0acc','I did not file a complaint. I cannot. I only needed somewhere to live.','Habitat loss and overexploitation are leading threats to species.'],['🌬️ Atmosphere','#2a2f4acc','I keep a record of everything you burn. Some of that carbon dioxide will stay with me for centuries.','Yet the ozone layer is healing after nations restricted the chemicals harming it.']];
+function call(i){const w=W[i];$('#stand').style.background=w[1];$('#stand').innerHTML=`<h3>${w[0]} takes the stand</h3><q>${w[2]}</q><p>${w[3]}</p>`;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+W.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w[0];b.onclick=()=>{call(i);tone(300+i*110,.3)};$('#tabs').append(b)});call(0);
+
+[['“Earth sends the floods, storms and fires.”','A warmer atmosphere holds more moisture and heat. Earth delivers the blow, but people have loaded it.'],['“The climate changed long before we arrived.”','True, through orbit, sunlight and volcanoes. Those do not explain today. Volcanoes emit under 1% as much CO₂ as people do.'],['“Earthquakes kill, and we did not cause them.”','Conceded: most are natural. That is Earth’s strongest point, but it is not the climate crisis.'],['“Then all humanity is equally to blame.”','Objection sustained. Emissions differ hugely between countries, companies and incomes. Many of the hardest hit contributed least.']].forEach(([a,r])=>{const d=document.createElement('div');d.className='glass duel';d.innerHTML=`<h3>${a}</h3><button>Objection!</button><p class="r">Defence: ${r}</p>`;d.querySelector('button').onclick=()=>{d.classList.toggle('open');gavel()};$('#duels').append(d)});
+
+const N=['Guilty','Not guilty','Both'];let V=[0,0,0];
+try{const s=JSON.parse(localStorage.jury);if(s.length==3)V=s}catch(e){}
+function draw(){const t=V[0]+V[1]+V[2];$('#res').innerHTML=N.map((n,i)=>`<p>${n}: ${V[i]} (${t?Math.round(V[i]/t*100):0}%)</p><div class="tally"><div></div></div>`).join('');requestAnimationFrame(()=>$$('.tally div').forEach((d,i)=>d.style.width=(t?V[i]/t*100:0)+'%'));if(!t)$('#say').textContent='No votes yet.'}
+function save(){try{localStorage.jury=JSON.stringify(V)}catch(e){}draw()}
+$$('[data-v]').forEach(b=>b.onclick=()=>{V[b.dataset.v]++;gavel();save();$('#say').textContent=['The court notes: Earth has natural hazards, but the evidence ties today’s warming to people.','The evidence on warming supports you. The sentence now falls to us.','Fair where nature’s own hazards are concerned. For recent warming, the responsibility is human.'][b.dataset.v]});
+$('#reset').onclick=()=>{V=[0,0,0];save()};draw();
+['Walk, cycle or share a ride','Waste less food','Repair before replacing','Ask a leader for climate action'].forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{$('#pledge').textContent='Sentence accepted: '+a.toLowerCase()+'. Court adjourned.';$('#gavel').classList.remove('hit');void $('#gavel').offsetWidth;$('#gavel').classList.add('hit');gavel()};$('#acts').append(b)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('on');const n=e.target.querySelector('[data-n]');if(n){let k=0;const m=+n.dataset.n,go=()=>{n.textContent=(m*++k/50).toFixed(m%1?1:0);if(k<50)requestAnimationFrame(go)};go()}}),{threshold:.3});
+$$('#ev .glass').forEach(g=>io.observe(g));
+
+const S=$('#stars'),sx=S.getContext('2d');function stars(){S.width=innerWidth;S.height=innerHeight;const g=sx.createRadialGradient(S.width*.7,0,0,S.width*.7,0,S.height);g.addColorStop(0,'#0b3161');g.addColorStop(1,'#02040a');sx.fillStyle=g;sx.fillRect(0,0,S.width,S.height);for(let i=0;i<220;i++){sx.fillStyle=`rgba(220,235,255,${Math.random()})`;sx.fillRect(Math.random()*S.width,Math.random()*S.height,1.5,1.5)}}stars();onresize=stars;
+
+const C=$('#globe'),c=C.getContext('2d'),R=200,L=[[50,-105,22,35],[18,-95,10,12],[-12,-60,20,18],[-38,-66,16,7],[73,-40,10,18],[8,18,25,25],[-20,25,16,13],[52,30,14,45],[55,95,20,55],[25,80,14,10],[32,105,15,18],[25,45,11,13],[-25,134,12,21],[-82,0,9,180]];
+const P=[];for(let i=0;i<4200;i++){const y=1-2*(i+.5)/4200,la=Math.asin(y),lo=(i*2.39996)%6.28319-3.14159,d=la*57.3,o=lo*57.3;const land=L.some(([a,b,h,w])=>{let x=Math.abs(o-b);x=Math.min(x,360-x);return((d-a)/h)**2+(x/w)**2<1+.3*Math.sin(o/7)*Math.cos(d/5)});P.push([la,lo,land])}
+let rot=0,drag=null;C.onpointerdown=e=>drag=e.clientX;onpointerup=onpointercancel=()=>drag=null;onpointermove=e=>{if(drag!==null){rot+=(e.clientX-drag)/150;drag=e.clientX}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function spin(){c.clearRect(0,0,440,440);const g=c.createRadialGradient(150,140,20,220,220,R);g.addColorStop(0,'#1d6fd0');g.addColorStop(1,'#031431');c.fillStyle=g;c.beginPath();c.arc(220,220,R,0,7);c.fill();for(const[la,lo,l]of P){const z=Math.cos(la)*Math.cos(lo+rot);if(z<0)continue;c.globalAlpha=.25+z*.75;c.fillStyle=l?'#36ffa1':'#4aa8ff';const s=l?6:2;c.fillRect(220+R*Math.cos(la)*Math.sin(lo+rot)-s/2,220-R*Math.sin(la)-s/2,s,s)}c.globalAlpha=1;if(!still&&drag===null)rot+=.004;requestAnimationFrame(spin)})();
+</script></body></html>
